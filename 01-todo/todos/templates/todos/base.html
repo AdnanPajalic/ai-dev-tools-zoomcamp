@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Todos{% endblock %}</title>
+    <style>
+        :root {
+            --bg: #0f1629;
+            --panel: #131d32;
+            --accent: #5dd0ff;
+            --muted: #9fb3c8;
+            --text: #e8f1ff;
+            --danger: #ff8484;
+            --success: #7ed38c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(93,208,255,0.12), transparent 25%), var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        .wrapper { max-width: 1000px; margin: 0 auto; padding: 32px 20px 48px; }
+        header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+        h1 { margin: 0; letter-spacing: 0.5px; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .panel {
+            background: var(--panel);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+        }
+        .btn, button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: linear-gradient(145deg, rgba(93,208,255,0.18), rgba(93,208,255,0.08));
+            color: var(--text);
+            cursor: pointer;
+            transition: transform 0.08s ease, box-shadow 0.15s ease;
+        }
+        .btn:hover, button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+        .btn.danger, button.danger { background: linear-gradient(145deg, rgba(255,132,132,0.22), rgba(255,132,132,0.12)); color: #ffecec; }
+        .btn.ghost { background: transparent; border-color: rgba(255,255,255,0.12); }
+        form.inline { display: inline; }
+        .muted { color: var(--muted); font-size: 0.95rem; }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: var(--text);
+        }
+        label { display: block; margin-bottom: 6px; color: var(--muted); font-weight: 600; letter-spacing: 0.2px; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div>
+                <h1>Todo Dashboard</h1>
+                <div class="muted">{% block header_meta %}{% endblock %}</div>
+            </div>
+            {% block header_actions %}{% endblock %}
+        </header>
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
